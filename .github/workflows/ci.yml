@@ -15,6 +15,9 @@ jobs:
   build:
     name: Build & Test
     runs-on: ubuntu-latest
+    env:
+      # Ryuk (container reaper) is pulled from Docker Hub; the runner is thrown away anyway.
+      TESTCONTAINERS_RYUK_DISABLED: "true"
 
     steps:
       - name: Checkout
