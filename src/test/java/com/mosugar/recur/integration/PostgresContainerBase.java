@@ -5,6 +5,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.utility.DockerImageName;
 
 /**
  * Shared Testcontainers base: spins up one PostgreSQL container per test class.
@@ -15,7 +16,9 @@ public abstract class PostgresContainerBase {
 
     @Container
     static final PostgreSQLContainer<?> POSTGRES =
-            new PostgreSQLContainer<>("postgres:17-alpine")
+            // Official image from the ECR public mirror: no Docker Hub rate limit.
+            new PostgreSQLContainer<>(DockerImageName.parse("public.ecr.aws/docker/library/postgres:17-alpine")
+                    .asCompatibleSubstituteFor("postgres"))
                     .withDatabaseName("recur_test")
                     .withUsername("recur")
                     .withPassword("recur");
