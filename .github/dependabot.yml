@@ -26,7 +26,7 @@ updates:
     ignore:
       # Changing the Java version is a deliberate upgrade (pom.xml, CI and both Dockerfile
       # stages together), not an automatic image bump. Updates within Java 21 still apply.
-      - dependency-name: "eclipse-temurin"
+      - dependency-name: "*eclipse-temurin" # also matches the ECR public mirror name
         update-types: ["version-update:semver-major"]
 
   # postgres image of docker-compose.yml
@@ -39,7 +39,7 @@ updates:
       prefix: "docker"
     ignore:
       # A PostgreSQL major upgrade needs a data migration (pg_upgrade or dump/restore)
-      - dependency-name: "postgres"
+      - dependency-name: "*postgres" # also matches the ECR public mirror name
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
